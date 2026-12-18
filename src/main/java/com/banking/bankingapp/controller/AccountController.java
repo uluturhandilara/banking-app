@@ -34,4 +34,12 @@ public class AccountController {
         AccountDto accountDto = accountService.deposit(id, mount);
         return ResponseEntity.ok(accountDto);
     }
+
+    @PutMapping("/{id}/withdraw")
+    public ResponseEntity<AccountDto> withdraw(@PathVariable Long id,
+                                              @RequestBody Map<String, Double> request) {
+        Double mount = request.get("amount");
+        AccountDto accountDto = accountService.deposit(id, mount);
+        return ResponseEntity.ok(accountDto);
+    }
 }
